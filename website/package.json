@@ -30,7 +30,7 @@
     "react-i18next": "^17.0.14",
     "react-lazy-load-image-component": "^1.6.3",
     "react-markdown": "^10.1.0",
-    "react-router": "^8.4.0",
+    "react-router": "^8.5.1",
     "react-slick": "^0.31.0",
     "slick-carousel": "^2.0.0",
     "styled-components": "^6.5.3",
