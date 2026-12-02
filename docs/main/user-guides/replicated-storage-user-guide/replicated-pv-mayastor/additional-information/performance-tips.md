@@ -23,7 +23,7 @@ However, it prevents system services including kubelet from interfering with IO 
 If the node runs the Kubernetes CPU Manager with the `static` policy, read
 [CPU Manager and Core Pinning](cpu-manager.md) before choosing cores. kubelet assigns CPUs
 independently of the core list configured here, and the cores chosen here must be reserved at the
-node level or the reactors can be left unpinned.
+node level or the IO engine will fail to start.
 :::
 
 ### Set Linux kernel Boot Parameter
@@ -302,6 +302,11 @@ machines and on single-socket hosts. Read it as "no constraint", not as a node n
 Once you know which node holds the devices, choose `mayastor.io_engine.coreList` from that node's
 `cpulist`, and set `mayastor.io_engine.target.nvmf.iface` to an interface on the same node, as
 described under [Network Isolation](#network-isolation).
+
+Isolate those same cores with `isolcpus`, as described under [CPU Isolation](#cpu-isolation). The
+isolated set has to be the cores you picked from this node's `cpulist`: isolating cores on the other
+node protects reactors that are not there and leaves the ones that are sharing their cores with the
+rest of the system, which costs the alignment you just established.
 
 Huge pages are the part Kubernetes will not align for you. The kubelet advertises `hugepages-2Mi`
 as a single node-level resource with no NUMA dimension, so the IO engine can be granted pages that

@@ -23,7 +23,7 @@ However, it prevents system services including kubelet from interfering with IO 
 If the node runs the Kubernetes CPU Manager with the `static` policy, read
 [CPU Manager and Core Pinning](cpu-manager.md) before choosing cores. kubelet assigns CPUs
 independently of the core list configured here, and the cores chosen here must be reserved at the
-node level or the reactors can be left unpinned.
+node level or the IO engine will fail to start.
 :::
 
 ### Set Linux kernel Boot Parameter
