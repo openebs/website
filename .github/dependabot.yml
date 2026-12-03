@@ -20,11 +20,14 @@ updates:
       interval: weekly
     patterns:
       - "*"
+    multi-ecosystem-group: all-content
+    # Security updates ignore multi-ecosystem groups, so group them here
+    # to get one PR per directory instead of one PR per vulnerable package.
     groups:
-      all:
+      npm-security:
+        applies-to: security-updates
         patterns:
           - "*"
-    multi-ecosystem-group: all-content
 
   - package-ecosystem: npm
     directory: /website
@@ -33,3 +36,8 @@ updates:
     patterns:
       - "*"
     multi-ecosystem-group: all-content
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
