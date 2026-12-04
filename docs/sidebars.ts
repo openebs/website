@@ -937,6 +937,11 @@ const sidebars: SidebarsConfig =
         },
         {
           type: "doc",
+          id: "user-guides/sbom",
+          label: "Software Bill of Materials (SBOM)"
+        },
+        {
+          type: "doc",
           id: "user-guides/upgrade",
           label: "Upgrades"
         },
