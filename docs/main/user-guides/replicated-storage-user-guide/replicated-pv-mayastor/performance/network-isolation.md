@@ -82,7 +82,7 @@ will disrupt any volume whose target is hosted on the node you restart.
 
 The target version comes from the chart the upgrade job carries, so a plugin newer than the
 installed release upgrades that release as well as applying the value. Use a plugin matching the
-installed release to change the value on its own. See [Upgrades](upgrade-re.md).
+installed release to change the value on its own. See [Upgrades](../additional-information/upgrade-re.md).
 :::
 
 Restarting an IO engine republishes its targets at the new address, so initiators connected to

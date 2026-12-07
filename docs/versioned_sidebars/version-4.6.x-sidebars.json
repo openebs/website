@@ -670,37 +670,37 @@
                   "items": [
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/performance-tips",
                       "label": "CPU Isolation"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/cpu-manager",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/cpu-manager",
                       "label": "CPU Manager and Core Pinning"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/network-isolation",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/network-isolation",
                       "label": "Network Isolation"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/numa-alignment",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/numa-alignment",
                       "label": "NUMA Alignment"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/interrupt-mode",
                       "label": "Interrupt Mode"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/spdk-blobstore",
                       "label": "SPDK Blobstore Cluster Size"
                     },
                     {
                       "type": "doc",
-                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/io-path-description",
                       "label": "I/O Path Description"
                     }
                   ]
