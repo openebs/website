@@ -425,7 +425,7 @@ nfs-claim-1   Bound    pvc-f795f8bc-58b3-40d7-b9b2-2d16c17f3d47   5Gi        RWX
 ```
 
 :::important
-The NFS CSI driver does not enforce the requested size. Each NFS PVC is a subdirectory on the NFS server's export, so every NFS PVC can use, and reports (`df`), the whole capacity of the backing Replicated PV Mayastor volume (`nfs-server-claim`), whatever size it requests. All NFS PVCs on the same NFS server share that space.
+The NFS CSI driver does not enforce the requested size (see [csi-driver-nfs#517](https://github.com/kubernetes-csi/csi-driver-nfs/issues/517)). Each NFS PVC is a subdirectory on the NFS server's export, so every NFS PVC can use, and reports (`df`), the whole capacity of the backing Replicated PV Mayastor volume (`nfs-server-claim`), whatever size it requests. All NFS PVCs on the same NFS server share that space.
 
 Size the backing volume for the total data of all NFS PVCs served from it. To give an application its own limit, use a separate NFS server and backing volume for it.
 :::
