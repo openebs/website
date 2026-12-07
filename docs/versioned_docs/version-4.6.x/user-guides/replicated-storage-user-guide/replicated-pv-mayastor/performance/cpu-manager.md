@@ -298,3 +298,8 @@ The same applies to `dpdk-intr` and `dpdk-telemet-v2`.
 4. No container in `/var/lib/kubelet/cpu_manager_state` holds any of those cores.
 5. The reactors are actually on them — see
    [Confirming the Reactors Are Pinned](#confirming-the-reactors-are-pinned).
+
+## See Also
+
+- [CPU Isolation](performance-tips.md)
+- [NUMA Alignment](numa-alignment.md)
