@@ -664,6 +664,52 @@ const sidebars: SidebarsConfig =
                 {
                   collapsed: true,
                   type: "category",
+                  label: "Performance and Tuning",
+                  key: "ReplicatedStorage_Performance",
+                  customProps: {
+                    icon: "Gauge"
+                  },
+                  items: [
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips",
+                      label: "CPU Isolation"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/cpu-manager",
+                      label: "CPU Manager and Core Pinning"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/network-isolation",
+                      label: "Network Isolation"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/numa-alignment",
+                      label: "NUMA Alignment"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode",
+                      label: "Interrupt Mode"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore",
+                      label: "SPDK Blobstore Cluster Size"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description",
+                      label: "I/O Path Description"
+                    }
+                  ]
+                },
+                {
+                  collapsed: true,
+                  type: "category",
                   label: "Advanced Operations",
                   key: "ReplicatedStorage_AdvancedOperations",
                   customProps: {
@@ -788,31 +834,6 @@ const sidebars: SidebarsConfig =
                       type: "doc",
                       id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/tips",
                       label: "Tips and Tricks"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips",
-                      label: "Performance Tips"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/cpu-manager",
-                      label: "CPU Manager and Core Pinning"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore",
-                      label: "SPDK Blobstore Cluster Size"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode",
-                      label: "Interrupt Mode"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description",
-                      label: "I/O Path Description"
                     },
                     {
                       type: "doc",
