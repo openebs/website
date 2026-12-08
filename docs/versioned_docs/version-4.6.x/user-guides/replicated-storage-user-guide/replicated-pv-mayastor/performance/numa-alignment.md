@@ -86,6 +86,14 @@ Aligning them means either pre-allocating on the intended node at boot, or enabl
 Topology Manager with the `single-numa-node` policy so that CPU, device and memory admission are
 resolved together.
 
+:::info
+The Topology Manager aligns CPUs only for pods the CPU Manager issues topology hints for, which
+means Guaranteed pods under the `static` policy. The IO engine pod is Burstable, so
+`single-numa-node` aligns its devices and memory but not its reactor cores. See
+[CPU Manager and Core Pinning](cpu-manager.md) for why changing the pod's QoS class to close that
+gap creates a worse problem. Pre-allocating hugepages at boot has no such limitation.
+:::
+
 ## See Also
 
 - [CPU Isolation](performance-tips.md)
