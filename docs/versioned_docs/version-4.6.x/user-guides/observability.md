@@ -11,7 +11,7 @@ description: This guide explains about monitoring your cluster.
 ---
 # Observability
 
-Monitoring your cluster is essential to ensure the health, efficiency, and reliability of your storage infrastructure.​ The following technologies are implemented to monitor your cluster:
+Monitoring your cluster is essential to ensure the health, efficiency, and reliability of your storage infrastructure. The following technologies are implemented to monitor your cluster:
 
 - Prometheus to collect data
 - Grafana to visualize your data
@@ -33,7 +33,20 @@ helm repo update
 
 ### Install the Helm Chart
 
-Install the Helm Chart by using the following command:
+The monitoring chart bundles its own Local PV Hostpath provisioner, which Grafana uses for persistent storage. The command to run depends on whether OpenEBS is already installed.
+
+**If OpenEBS is already installed**, it has created the `openebs-hostpath` StorageClass. Disable the bundled provisioner so that both charts do not try to own the same StorageClass:
+
+```
+helm install monitoring monitoring/monitoring --namespace openebs --create-namespace \
+  --set localpv-provisioner.enabled=false
+```
+
+:::warning
+Omitting `--set localpv-provisioner.enabled=false` on a cluster that already runs OpenEBS makes the install fail with `StorageClass "openebs-hostpath" in namespace "" exists and cannot be imported into the current release`.
+:::
+
+**If OpenEBS is not installed**, or it was installed with `engines.local.hostpath.enabled=false`, install the chart as it is. It creates the provisioner and the StorageClass:
 
 ```
 helm install monitoring monitoring/monitoring --namespace openebs --create-namespace
@@ -41,12 +54,16 @@ helm install monitoring monitoring/monitoring --namespace openebs --create-names
 
 With this installation, Prometheus and Grafana pods will be deployed.
 
+:::note
+To run Grafana without persistent storage, add `--set kube-prometheus-stack.grafana.persistence.enabled=false`. Dashboards and login state are then reset whenever the Grafana pod restarts. To use a different StorageClass, set `kube-prometheus-stack.grafana.persistence.storageClassName`.
+:::
+
 ### Accessing Grafana Dashboard
 
 1. You can view the Grafana Pod by using the following command:
 
 ```
-kubectl get pods -n [NAMESPACE] | grep -i grafana
+kubectl get pods -n openebs | grep -i grafana
 ```
 
 2. You can access the Grafana dashboard using the NodeIP (Public IP) and NodePort (Grafana service port) of your Kubernetes cluster.
@@ -56,7 +73,7 @@ kubectl get nodes -o wide
 ```
 
 ```
-kubectl get svc -n [NAMESPACE] | grep -i grafana
+kubectl get svc -n openebs | grep -i grafana
 ```
 
 3. Visit `http://NodeIp:NodePort`. For example, if your Node IP address is `node-ip` and the `NodePort` assigned is 12345, you would access Grafana using `http://node-ip:12345`.
@@ -66,11 +83,15 @@ The default Grafana login credentials are:
 - username: admin
 - password: admin
 
+:::warning
+Change the password after the first login. To set a different password at install time, use `--set kube-prometheus-stack.grafana.adminPassword=<password>`.
+:::
+
 :::note
 If public IP is not available, then you can access it via port-forwarding by using the following command and then visit `http://127.0.0.1:[grafana-forward-port]`.
 
 ```
-kubectl port-forward --namespace [NAMESPACE] pods/[grafana-pod-name] [grafrana-foward-port]:[grafana-cluster-port]
+kubectl port-forward --namespace openebs pods/[grafana-pod-name] [grafana-forward-port]:[grafana-cluster-port]
 ```
 :::
 
@@ -83,7 +104,7 @@ After accessing Grafana in the default directory, you can view the following pre
 <table>
 <tbody>
   <tr>
-    <th> DashBoard </th>
+    <th> Section </th>
     <th> Panel </th>
   </tr>
   <tr>
@@ -136,7 +157,7 @@ After accessing Grafana in the default directory, you can view the following pre
 <table>
 <tbody>
   <tr>
-    <th> DashBoard </th>
+    <th> Section </th>
     <th> Panel </th>
   </tr>
   <tr>
@@ -227,7 +248,7 @@ After accessing Grafana in the default directory, you can view the following pre
 <table>
 <tbody>
   <tr>
-    <th> DashBoard </th>
+    <th> Section </th>
     <th> Panel </th>
   </tr>
   <tr>
