@@ -291,6 +291,14 @@ The `LVM Pool` dashboard is organised into the following sections.
 
 The `OpenEBS / ZFS-LocalPV` dashboard is organised into the following sections.
 
+:::note
+Three of these panels do not render on current OpenZFS.
+
+`ZPOOL - Time` and `ZPOOL - Ops` are empty on OpenZFS 2.1 and later. Prometheus node-exporter derives `node_zfs_zpool_rtime`, `node_zfs_zpool_wtime`, `node_zfs_zpool_reads` and `node_zfs_zpool_writes` from the per-pool `io` kstat, which OpenZFS [removed in 2.1](https://github.com/openzfs/zfs/pull/12212). Tracked upstream in [prometheus/node_exporter#2068](https://github.com/prometheus/node_exporter/issues/2068).
+
+`ARC L2 - Size` renders only its header-size series. The other two query `l2_asize` and `l2_size`, which are named `l2_psize` and `l2_lsize` in current OpenZFS.
+:::
+
 <table>
 <tbody>
   <tr>
