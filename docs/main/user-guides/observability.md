@@ -99,188 +99,244 @@ kubectl port-forward --namespace openebs pods/[grafana-pod-name] [grafana-forwar
 
 After accessing Grafana in the default directory, you can view the following pre-configured dashboards for various OpenEBS storages:
 
-#### Replicated PV Mayastor Dashboard
+#### Replicated PV Mayastor Dashboards
+
+Replicated PV Mayastor ships three dashboards. Each one shows a single object at a time, chosen from the selector at the top of the dashboard.
 
 <table>
 <tbody>
   <tr>
-    <th> Section </th>
+    <th> Dashboard </th>
     <th> Panel </th>
+    <th> Description </th>
   </tr>
   <tr>
-    <td rowSpan={7}> DiskPool Information </td>
-    <td> Pool Status</td>
+    <td rowspan="7"> OpenEBS / Replicated PV / Mayastor / DiskPool </td>
+    <td> DiskPool Status </td>
+    <td> Current state of each DiskPool. Metrics: <code>diskpool_status</code>. </td>
   </tr>
   <tr>
-    <td> Total Pool Size</td>
+    <td> DiskPool Total Size </td>
+    <td> Total capacity of the pool, in GiB. Metrics: <code>diskpool_total_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> Used Pool Size</td>
+    <td> DiskPool Used Size </td>
+    <td> Capacity currently in use, in GiB. Metrics: <code>diskpool_used_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> Available Pool Size</td>
+    <td> DiskPool Available Size </td>
+    <td> Total capacity minus used capacity, in GiB. Metrics: <code>diskpool_total_size_bytes, diskpool_used_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> DiskPool IOPS (Read/Write)</td>
+    <td> IOPS </td>
+    <td> Read and write operations per second. Metrics: <code>diskpool_num_read_ops, diskpool_num_write_ops</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#diskpool-throughput"> DiskPool Throughput (Read/Write) </a></td>
+    <td> Throughput </td>
+    <td> Bytes read and written per second. Metrics: <code>diskpool_bytes_read, diskpool_bytes_written</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#diskpool-latency"> DiskPool Latency (Read/Write) </a></td>
+    <td> Latency </td>
+    <td> Average time per read and per write, in seconds. Metrics: <code>diskpool_read_latency_us, diskpool_write_latency_us</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={3}> Volume Replica Information </td>
-    <td> <a href="#volume-replica-iops"> Volume Replica IOPS (Read/Write) </a></td>
+    <td rowspan="3"> OpenEBS / Replicated PV / Mayastor / Volume Replica </td>
+    <td> IOPS </td>
+    <td> Read and write operations per second for the selected replica. Metrics: <code>replica_num_read_ops, replica_num_write_ops</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-replica-throughput"> Volume Replica Throughput (Read/Write) </a></td>
+    <td> Throughput </td>
+    <td> Bytes read and written per second by the replica. Metrics: <code>replica_bytes_read, replica_bytes_written</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-replica-latency"> Volume Replica Latency (Read/Write) </a></td>
+    <td> Latency </td>
+    <td> Average time per read and per write for the replica, in seconds. Metrics: <code>replica_read_latency_us, replica_write_latency_us</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={3}> Volume Information </td>
-    <td> <a href="#volume-iops"> Volume IOPS (Read/Write) </a></td>
+    <td rowspan="3"> OpenEBS / Replicated PV / Mayastor / Volume </td>
+    <td> IOPS </td>
+    <td> Read and write operations per second for the selected PersistentVolume. Metrics: <code>volume_num_read_ops, volume_num_write_ops</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-throughput"> Volume Throughput (Read/Write) </a></td>
+    <td> Throughput </td>
+    <td> Bytes read and written per second by the volume. Metrics: <code>volume_bytes_read, volume_bytes_written</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-latency"> Volume Latency (Read/Write) </a></td>
+    <td> Latency </td>
+    <td> Average time per read and per write for the volume, in seconds. Metrics: <code>volume_read_latency_us, volume_write_latency_us</code>. </td>
   </tr>
 </tbody>
 </table>
 
 #### Local PV LVM Dashboard
 
+The `LVM Pool` dashboard is organised into the following sections.
+
 <table>
 <tbody>
   <tr>
     <th> Section </th>
     <th> Panel </th>
+    <th> Description </th>
   </tr>
   <tr>
-    <td rowSpan={9}> Volume Group Stats </td>
-    <td> <a href="#volume-group-capacity"> Volume Group Capacity </a></td>
+    <td rowspan="9"> Volume group Stats </td>
+    <td> Volume Group Capacity </td>
+    <td> Total size of the volume group. Metrics: <code>lvm_vg_total_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-metadata-capacity"> Volume Group Metadata Capacity </a></td>
+    <td> Volume Group Metadata Capacity </td>
+    <td> Size of the volume group metadata area. Metrics: <code>lvm_vg_mda_total_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-permission"> Volume Group Permission </a></td>
+    <td> Volume Group Permission </td>
+    <td> Whether the volume group is read-only or read-write. Metrics: <code>lvm_vg_permission</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-allocation-policy"> Volume Group Allocation Policy </a></td>
+    <td> Volume Group Allocation Policy </td>
+    <td> Extent allocation policy in effect for the volume group. Metrics: <code>lvm_vg_allocation_policy</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-volumes-count"> Volume Group Volumes Count </a></td>
+    <td> Volume Group volumes count </td>
+    <td> Number of logical volumes in the volume group. Metrics: <code>lvm_vg_lv_count</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-pv-count"> Volume Group PV Count </a></td>
+    <td> Volume Group pv count </td>
+    <td> Number of physical volumes backing the volume group. Metrics: <code>lvm_vg_pv_count</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-metadata-count"> Volume Group Metadata Count </a></td>
+    <td> Volume Group metadata count </td>
+    <td> Number of metadata areas in the volume group. Metrics: <code>lvm_vg_mda_count</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-snapshot-count"> Volume Group Snapshot Count </a></td>
+    <td> Volume Group snapshots count </td>
+    <td> Number of snapshots in the volume group. Metrics: <code>lvm_vg_snap_count</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#volume-group-volumes"> Volume Group Volumes </a></td>
+    <td> Volume Group Volumes </td>
+    <td> Space used by each non-thin logical volume, as a percentage. Metrics: <code>lvm_lv_used_percent</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={4}> Volume Group Performance Stats </td>
-    <td> <a href="#volume-group-io-read"> Volume Group I/O Read </a></td>
+    <td rowspan="4"> Volume Group Performance Stats </td>
+    <td> Volume Group IO Reads </td>
+    <td> Read operations per second on the disks backing the volume group. Metrics: <code>node_disk_reads_completed_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#volume-group-io-write"> Volume Group I/O Write </a></td>
+    <td> Volume Group IO Writes </td>
+    <td> Write operations per second on those disks. Metrics: <code>node_disk_writes_completed_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#volume-group-rw-data"> Volume Group R/W Data </a></td>
+    <td> Volume Group R/W Data </td>
+    <td> Bytes read and written per second on those disks. Metrics: <code>node_disk_read_bytes_total, node_disk_written_bytes_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#volume-group-io-utilisation"> Volume Group I/O Utilisation </a></td>
+    <td> Volume Group I/O Utilization </td>
+    <td> Share of time those disks spend busy servicing I/O. Metrics: <code>node_disk_io_time_seconds_total</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={7}> Thin Pool Stats </td>
-    <td> <a href="#health-status"> Health Status </a></td>
+    <td rowspan="7"> Thin Pool Stats </td>
+    <td> Health Status </td>
+    <td> Health of the thin pool. Metrics: <code>lvm_lv_health_status</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#behaviour-when-full"> Behaviour when Full </a></td>
+    <td> Behaviour when full </td>
+    <td> What the thin pool does when it runs out of space. Metrics: <code>lvm_lv_when_full</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#pool-capacity"> Pool Capacity </a></td>
+    <td> Pool Capacity </td>
+    <td> Total size of the thin pool. Metrics: <code>lvm_lv_total_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#pool-metadata-capacity"> Pool Metadata Capacity </a></td>
+    <td> Pool Metadata Capacity </td>
+    <td> Size of the thin pool metadata area. Metrics: <code>lvm_lv_mda_total_size_bytes</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#pool-snapshot-full"> Pool Snapshot Full % </a></td>
+    <td> Pool Snapshot Full % </td>
+    <td> How full the snapshot space of the pool is. Metrics: <code>lvm_lv_snap_percent</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#pool-permission"> Pool Permission </a></td>
+    <td> Pool Permission </td>
+    <td> Whether the thin pool is read-only or read-write. Metrics: <code>lvm_lv_permission</code>. </td>
   </tr>
   <tr>
-    <td> <a href="#thin-volumes"> Thin Volumes </a></td>
+    <td> Thin Volumes </td>
+    <td> Space used by each thin volume, as a percentage. Metrics: <code>lvm_lv_used_percent</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={4}> Thin Pool Performance Stats </td>
-    <td> <a href="#thin-pool-io-read"> Thin Pool I/O Read </a></td>
+    <td rowspan="4"> Thin Pool Performance Stats </td>
+    <td> Thin Pool IO Reads </td>
+    <td> Read operations per second on the disks backing the thin pool. Metrics: <code>node_disk_reads_completed_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#thin-pool-io-write"> Thin Pool I/O Write </a></td>
+    <td> Thin Pool IO Writes </td>
+    <td> Write operations per second on those disks. Metrics: <code>node_disk_writes_completed_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#thin-pool-rw-data"> Thin Pool R/W Data </a></td>
+    <td> Thin Pool R/W Data </td>
+    <td> Bytes read and written per second on those disks. Metrics: <code>node_disk_read_bytes_total, node_disk_written_bytes_total</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#thin-pool-io-utilisation"> Thin Pool I/O Utilisation </a></td>
+    <td> Thin Pool Utilization </td>
+    <td> Share of time those disks spend busy servicing I/O. Metrics: <code>node_disk_io_time_seconds_total</code>. </td>
   </tr>
-   <tr>
-    <td rowSpan={1}> Volume Group PV Stats </td>
-    <td> <a href="#volume-group-pv"> Volume Group PV </a></td>
+  <tr>
+    <td rowspan="1"> Volume Group PV Stats </td>
+    <td> Volume Group PV </td>
+    <td> Total size of each physical volume in the volume group. Metrics: <code>lvm_pv_total_size_bytes</code>. </td>
   </tr>
 </tbody>
 </table>
 
 #### Local PV ZFS Dashboard
 
+The `OpenEBS / ZFS-LocalPV` dashboard is organised into the following sections.
+
 <table>
 <tbody>
   <tr>
     <th> Section </th>
     <th> Panel </th>
+    <th> Description </th>
   </tr>
   <tr>
-    <td rowSpan={1}> Volume Capacity </td>
-    <td> <a href="#used-space"> Used Space </a></td>
+    <td rowspan="1"> Volume Capacity </td>
+    <td> Used Space </td>
+    <td> Percentage of each volume's capacity that is in use. Metrics: <code>kubelet_volume_stats_used_bytes, kubelet_volume_stats_capacity_bytes</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={2}> Pools </td>
-    <td> <a href="#zpool-time"> ZPOOL-Time </a></td>
+    <td rowspan="2"> Pools </td>
+    <td> ZPOOL - Time </td>
+    <td> Rate of time the zpool spends on reads and on writes. Metrics: <code>node_zfs_zpool_rtime, node_zfs_zpool_wtime</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#zpool-ops"> ZPOOL-OPS </a></td>
+    <td> ZPOOL - Ops </td>
+    <td> Rate of zpool read and write operations. Metrics: <code>node_zfs_zpool_reads, node_zfs_zpool_writes</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={3}> ARC </td>
-    <td> <a href="#arc-hit"> ARC Hit % </a></td>
+    <td rowspan="3"> ARC </td>
+    <td> ARC - Hit % </td>
+    <td> Share of demand data and metadata reads served from the ARC. Metrics: <code>node_zfs_arc_demand_data_hits, node_zfs_arc_demand_data_misses</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#arc-misses"> ARC Hit/ARC Misses </a></td>
+    <td> ARC - Hits, Misses </td>
+    <td> Demand data and metadata hit and miss rates. Metrics: <code>node_zfs_arc_demand_data_hits, node_zfs_arc_demand_metadata_hits</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#arc-size"> ARC Size </a></td>
+    <td> ARC - Size </td>
+    <td> Size of the ARC, broken down by data, metadata, anon, hdr and other. Metrics: <code>node_zfs_arc_data_size, node_zfs_arc_metadata_size</code>. </td>
   </tr>
   <tr>
-    <td rowSpan={3}> ARC L2</td>
-    <td> <a href="#arc-l2-hit"> ARC L2 Hit % </a></td>
+    <td rowspan="3"> ARC L2 </td>
+    <td> ARC L2 - Hit % </td>
+    <td> Share of L2ARC reads served from the second-level cache. Metrics: <code>node_zfs_arc_l2_hits, node_zfs_arc_l2_misses</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#arc-l2-misses"> ARC L2 Hit/ARC L2 Misses </a></td>
+    <td> ARC L2 - Hits, Misses </td>
+    <td> L2ARC hit and miss rates. Metrics: <code>node_zfs_arc_l2_hits, node_zfs_arc_l2_misses</code>. </td>
   </tr>
   <tr>
-     <td> <a href="#arc-l2-size"> ARC L2 Size </a></td>
+    <td> ARC L2 - Size </td>
+    <td> Allocated, header and logical size of the L2ARC. Metrics: <code>node_zfs_arc_l2_asize, node_zfs_arc_l2_size</code>. </td>
   </tr>
 </tbody>
 </table>
