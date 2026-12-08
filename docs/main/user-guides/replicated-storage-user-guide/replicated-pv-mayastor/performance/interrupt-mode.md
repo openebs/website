@@ -95,6 +95,8 @@ Interrupt Mode provides the following benefits:
 
 ## See Also
 
+- [CPU Isolation](performance-tips.md)
+- [NUMA Alignment](numa-alignment.md)
 - [RDMA Enablement](../configuration/rs-rdma.md)
 - [Create DiskPool(s)](../configuration/rs-create-diskpool.md)
 - [Create StorageClass(s)](../configuration/rs-create-storageclass.md)
