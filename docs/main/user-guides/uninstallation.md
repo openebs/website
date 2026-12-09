@@ -15,8 +15,16 @@ This document describes the graceful deletion/uninstallation of your OpenEBS clu
 
 It is expected that the following prerequisites are met before uninstalling OpenEBS, in this order:
 
-1. **Volumes are cleaned up.** Delete the applications that consume OpenEBS volumes, then delete their VolumeSnapshots and PersistentVolumeClaims. Deleting a PersistentVolumeClaim is what releases the underlying storage; uninstalling OpenEBS first does not. Storage left behind this way has to be reclaimed by hand on each node.
-2. **Pools are cleaned up.** For Replicated PV Mayastor, delete the DiskPools once no volumes remain. Refer to the [Delete Pools](./replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/delete-pools.md) documentation for more details.
+1. **Volumes and snapshots are cleaned up.** Delete the applications that consume OpenEBS volumes, then delete their VolumeSnapshots and PersistentVolumeClaims. Deleting a PersistentVolumeClaim is what releases the underlying storage; uninstalling OpenEBS first does not. Storage left behind this way has to be reclaimed by hand on each node.
+2. **Retained volumes and snapshots are removed.** A StorageClass with `reclaimPolicy: Retain`, or a VolumeSnapshotClass with `deletionPolicy: Retain`, leaves the underlying volume or snapshot in place after its PersistentVolumeClaim or VolumeSnapshot is deleted. For Replicated PV Mayastor, confirm that none remain:
+
+   ```
+   kubectl mayastor get volumes
+   kubectl mayastor get volume-snapshots
+   ```
+
+   Delete any volume that is still listed with `kubectl mayastor delete volume <VOLUME_ID>`. A retained snapshot is removed by setting the `deletionPolicy` of its VolumeSnapshotContent to `Delete` and then deleting that object. Refer to the [Kubectl Mayastor Plugin](./replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/kubectl-plugin.md) documentation for more details.
+3. **Pools are cleaned up.** For Replicated PV Mayastor, delete the DiskPools once no volumes remain. Refer to the [Delete Pools](./replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/delete-pools.md) documentation for more details.
 
 :::warning
 If the prerequisites are not met, there might be some troubles/errors while uninstalling OpenEBS as the finalizers and other protection rules are imposed by the engine.
