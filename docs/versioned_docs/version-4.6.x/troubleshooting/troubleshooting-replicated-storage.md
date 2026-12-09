@@ -12,6 +12,16 @@ description: This page contains a list of OpenEBS related troubleshooting which 
 
 ## Logs
 
+Before collecting anything by hand, run the supportability tool. It bundles the state and logs of every Replicated PV Mayastor component into a single archive, and it is what maintainers ask for when an issue is raised:
+
+```
+kubectl openebs dump system -n openebs -d <OUTPUT_DIRECTORY_PATH>
+```
+
+Refer to the [Supportability](../user-guides/supportability.md) documentation for the options it accepts and the information it collects.
+
+The commands below are for narrowing down a single component once the bundle has been taken.
+
 The correct set of log files to collect depends on the nature of the problem. If unsure, it is best to collect the logs of all Replicated Storage pods. In nearly every case, the logs of the control plane components will be needed.
 
 Every component is deployed with the Helm release name as a prefix, so a release named `openebs` produces `openebs-agent-core`, `openebs-csi-node`, and so on. Each one also carries an `app` label, which is the more reliable way to select it:
