@@ -21,7 +21,7 @@ It is expected that the following prerequisites are met before uninstalling Open
 :::warning
 If the prerequisites are not met, there might be some troubles/errors while uninstalling OpenEBS as the finalizers and other protection rules are imposed by the engine.
 
-If a resource is already stuck in the `Terminating` state, the controller responsible for clearing its finalizer has usually been removed along with the release. Reinstall the chart, delete the resource, and then uninstall again.
+If a resource is already stuck in the `Terminating` state, the controller responsible for clearing its finalizer has usually been removed along with the release.
 :::
 
 ## Uninstalling OpenEBS using Helm
