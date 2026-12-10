@@ -338,6 +338,12 @@ const sidebars: SidebarsConfig =
                     },
                     {
                       type: "doc",
+                      id: "user-guides/local-storage-user-guide/local-pv-lvm/advanced-operations/lvm-monitoring",
+                      label: "Monitoring",
+                      key: "lvm-monitoring",
+                    },
+                    {
+                      type: "doc",
                       id: "user-guides/local-storage-user-guide/local-pv-lvm/advanced-operations/lvm-raw-block-volume",
                       label: "Raw Block Volume",
                       key: "lvm-raw-block-volume",
