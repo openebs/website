@@ -141,6 +141,20 @@ All logical volume metrics carry the labels `name`, `vg`, `path`, `dm_path`, `de
 | `lvm_lv_when_full` | For thin pools, the behaviour when full: `-1` undefined, `0` error, `1` queue |
 | `lvm_lv_raid_sync_action` | For RAID logical volumes, the synchronization action in progress: `-1` undefined, `0` idle, `1` frozen, `2` resync, `3` recover, `4` check, `5` repair |
 
+### Volume Size and I/O Limit Metrics
+
+The node plugin also exports five metrics under the `openebs_` prefix. They are emitted on every scrape, alongside the `lvm_` metrics above.
+
+| Metric | Labels | Description |
+|---|---|---|
+| `openebs_size_of_volume` | `volumename`, `device` | Total size of the logical volume, in bytes. Reports the same value as `lvm_lv_total_size_bytes`, with a smaller label set |
+| `openebs_lv_riops_limit` | same as the `lvm_lv_*` metrics | Read IOPS cgroup limit for the volume, `0` when no limit applies |
+| `openebs_lv_wiops_limit` | same as the `lvm_lv_*` metrics | Write IOPS cgroup limit for the volume, `0` when no limit applies |
+| `openebs_lv_rbps_limit` | same as the `lvm_lv_*` metrics | Read bandwidth cgroup limit for the volume, in bytes per second, `0` when no limit applies |
+| `openebs_lv_wbps_limit` | same as the `lvm_lv_*` metrics | Write bandwidth cgroup limit for the volume, in bytes per second, `0` when no limit applies |
+
+The four limit metrics report the limit the driver would apply, derived from the per-volume-group rate set through `lvmPlugin.ioLimits` multiplied by the size of the volume in GiB. They report `0` on volumes whose volume group has no rate configured, including every volume when `lvmPlugin.ioLimits.enabled` is `false`.
+
 ## Example PromQL Queries
 
 **Volume groups with a missing physical volume:**
@@ -165,6 +179,12 @@ lvm_lv_used_percent{segtype="thin-pool"} > 90
 
 ```promql
 lvm_lv_mda_used_percent{segtype="thin-pool"} > 90
+```
+
+**Volumes with a read IOPS limit applied:**
+
+```promql
+openebs_lv_riops_limit > 0
 ```
 
 **Free space per volume group, in GiB:**
