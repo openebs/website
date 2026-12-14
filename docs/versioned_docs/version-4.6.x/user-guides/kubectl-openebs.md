@@ -27,7 +27,7 @@ The storages are not covered to the same depth. Replicated PV Mayastor supports 
 
 ## Install Kubectl Plugin
 
-Download the archive for your platform from the [OpenEBS Releases](https://github.com/openebs/openebs/releases) page. Builds are published for:
+Download the archive for your platform from the [OpenEBS Releases](https://github.com/openebs/openebs/releases) page, choosing the release that matches the OpenEBS version installed in your cluster. Builds are published for:
 
 | Platform | Archive |
 |---|---|
@@ -36,6 +36,10 @@ Download the archive for your platform from the [OpenEBS Releases](https://githu
 | macOS, Intel | `kubectl-openebs-x86_64-apple-darwin.tar.gz` |
 | macOS, Apple silicon | `kubectl-openebs-aarch64-apple-darwin.tar.gz` |
 | Windows, x86_64 | `kubectl-openebs-x86_64-windows-gnu.tar.gz` |
+
+:::note
+The plugin is published from the same releases as OpenEBS and shares its version numbers, so plugin `v4.6.2` pairs with OpenEBS 4.6.2. Matching the two is recommended; running a mismatched pair is not.
+:::
 
 Extract the archive and place the `kubectl-openebs` binary somewhere on your `$PATH`. `kubectl` discovers it by name, which is what makes `kubectl openebs` work as a subcommand.
 
