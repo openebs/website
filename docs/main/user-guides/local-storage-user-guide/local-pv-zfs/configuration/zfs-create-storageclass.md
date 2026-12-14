@@ -124,13 +124,7 @@ The provisioner name for ZFS driver is "zfs.csi.openebs.io", we have to use this
 
 ## Scheduler
 
-The ZFS driver has its own scheduler which will try to distribute the PV across the nodes so that one node should not be loaded with all the volumes. The driver supports three scheduling algorithms:
-
-- **CapacityWeighted** (default): prefers the node whose matching pools have the least used capacity, taken from the pool itself rather than from the volumes this driver provisioned into it.
-- **VolumeWeighted**: prefers the node with the fewest volumes provisioned in its matching pools.
-- **SpaceWeighted**: prefers the node whose roomiest matching pool has the most free space left.
-
-Refer to [StorageClass with k8s Scheduler](./zfs-usage.md#storageclass-with-k8s-scheduler) for how to select an algorithm and when to prefer each, and to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for serving a family of pools from one StorageClass.
+The ZFS driver has its own scheduler which will try to distribute the PV across the nodes so that one node should not be loaded with all the volumes. It supports three algorithms, `CapacityWeighted` (the default), `VolumeWeighted` and `SpaceWeighted`, selected with the `scheduler` parameter. Refer to [Scheduler](./zfs-storageclass-parameters.md#scheduler) for what each one does and when to prefer it, and to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for serving a family of pools from one StorageClass.
 
 Once it can find the node, it will create a PV for that node and also create a ZFSVolume custom resource for the volume with the NODE information. The watcher for this ZFSVolume CR will get all the information for this object and creates a ZFS dataset (zvol) with the given ZFS property on the mentioned node.
 

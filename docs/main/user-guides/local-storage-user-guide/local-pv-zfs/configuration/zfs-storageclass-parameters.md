@@ -79,7 +79,7 @@ The expression is [RE2](https://github.com/google/re2/wiki/Syntax) and is **unan
 
 It is matched against the **pool** name only, never a dataset path, since that is what each node reports. A StorageClass cannot use *poolpattern* to select a child dataset; use *poolname* for that.
 
-Unlike *poolname*, a matching pool does not have to exist on every node. The driver places volumes only on the nodes that have one, and reports a node's capacity from its matching pools. Which of several matching pools on a node is used depends on the [scheduler](./zfs-usage.md#storageclass-with-k8s-scheduler) parameter.
+Unlike *poolname*, a matching pool does not have to exist on every node. The driver places volumes only on the nodes that have one, and reports a node's capacity from its matching pools. Which of several matching pools on a node is used depends on the [scheduler](#scheduler) parameter.
 
 The pool that is chosen is recorded on the PersistentVolume and never changes for the life of the volume:
 
@@ -88,6 +88,26 @@ kubectl get pv <PV_NAME> -o jsonpath='{.spec.csi.volumeAttributes.openebs\.io/po
 ```
 
 A clone or a snapshot restore inherits its source's pool rather than resolving a new one, so it always stays where the source is, and is rejected when the pattern does not cover that pool.
+
+## Scheduler (Optional Parameter) {#scheduler}
+
+The driver has its own scheduler, which distributes volumes across the nodes so that one node is not loaded with all of them. Select the algorithm with the `scheduler` parameter:
+
+```
+scheduler: "SpaceWeighted"
+```
+
+The driver supports three algorithms:
+
+- **CapacityWeighted** (default): prefers the node whose matching pools have the least used capacity, taken from the pool itself rather than from the volumes this driver provisioned into it.
+- **VolumeWeighted**: prefers the node with the fewest volumes provisioned in its matching pools.
+- **SpaceWeighted**: prefers the node whose roomiest matching pool has the most free space left.
+
+`CapacityWeighted` and `VolumeWeighted` both order nodes by what has already been put *into* a pool, and neither says anything about what is left in it, so a node with a small and barely used pool outranks a node with a large, moderately used one even though the second has far more room for the volume. `SpaceWeighted` orders by the room left instead. Prefer it when the pools differ widely in size, and keep the default when they are uniform.
+
+The algorithm chooses the pool as well as the node. When the StorageClass names one pool with *poolname*, that is the pool the volume goes into. When it selects a family of pools with [poolpattern](#poolpattern), a node may have several matching pools, and the same algorithm picks between them: the least used pool under `CapacityWeighted`, the pool holding the fewest volumes under `VolumeWeighted`, and the pool with the most free space under `SpaceWeighted`.
+
+None of the algorithms account for other factors such as available CPU or memory. To place volumes by pod scheduling instead, refer to [StorageClass with k8s Scheduler](./zfs-usage.md#storageclass-with-k8s-scheduler).
 
 ## FSType (Optional Parameter)
 

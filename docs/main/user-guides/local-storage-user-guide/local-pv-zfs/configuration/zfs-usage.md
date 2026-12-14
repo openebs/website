@@ -142,17 +142,7 @@ parameters:
  poolname: "zfspv-pool"
 ```
 
-The driver supports three scheduling algorithms:
-
-- **CapacityWeighted** (default): prefers the node whose matching pools have the least used capacity, taken from the pool itself rather than from the volumes this driver provisioned into it.
-- **VolumeWeighted**: prefers the node with the fewest volumes provisioned in its matching pools.
-- **SpaceWeighted**: prefers the node whose roomiest matching pool has the most free space left.
-
-`CapacityWeighted` and `VolumeWeighted` both order nodes by what has already been put *into* a pool, and neither says anything about what is left in it, so a node with a small and barely used pool outranks a node with a large, moderately used one even though the second has far more room for the volume. `SpaceWeighted` orders by the room left instead. Prefer it when the pools differ widely in size, and keep the default when they are uniform.
-
-When the StorageClass names one pool with *poolname*, that is the pool the volume goes into. When it selects a family of pools with *poolpattern*, a node may have several matching pools, and the same algorithm chooses between them: the least used pool under `CapacityWeighted`, the pool holding the fewest volumes under `VolumeWeighted`, and the pool with the most free space under `SpaceWeighted`.
-
-None of the algorithms account for other factors like available CPU or memory while making scheduling decisions.
+The driver supports three algorithms, `CapacityWeighted` (the default), `VolumeWeighted` and `SpaceWeighted`. Refer to [Scheduler](./zfs-storageclass-parameters.md#scheduler) for what each one does, when to prefer it, and how it picks the pool within a node. None of them account for other factors like available CPU or memory while making scheduling decisions.
 
 In case where you want to use node selector/affinity rules on the application pod or have CPU/Memory constraints, the Kubernetes scheduler should be used. To make use of Kubernetes scheduler, we can set the volumeBindingMode as WaitForFirstConsumer in the storage class:
 
