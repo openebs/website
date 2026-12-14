@@ -124,11 +124,17 @@ The provisioner name for ZFS driver is "zfs.csi.openebs.io", we have to use this
 
 ## Scheduler
 
-The ZFS driver has its own scheduler which will try to distribute the PV across the nodes so that one node should not be loaded with all the volumes. Currently the driver supports two scheduling algorithms: VolumeWeighted and CapacityWeighted, in which it will try to find a ZFS pool which has less number of volumes provisioned in it or less capacity of volume provisioned out of a pool respectively, from all the nodes where the ZFS pools are available. Refer [StorageClass With K8s Scheduler](https://github.com/openebs/zfs-localpv/blob/HEAD/docs/storageclasses.md#storageclass-with-k8s-scheduler) to learn how to select a scheduler via storage class.
+The ZFS driver has its own scheduler which will try to distribute the PV across the nodes so that one node should not be loaded with all the volumes. The driver supports three scheduling algorithms:
+
+- **CapacityWeighted** (default): prefers the node whose matching pools have the least used capacity, taken from the pool itself rather than from the volumes this driver provisioned into it.
+- **VolumeWeighted**: prefers the node with the fewest volumes provisioned in its matching pools.
+- **SpaceWeighted**: prefers the node whose roomiest matching pool has the most free space left.
+
+Refer to [StorageClass with k8s Scheduler](./zfs-usage.md#storageclass-with-k8s-scheduler) for how to select an algorithm and when to prefer each, and to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for serving a family of pools from one StorageClass.
 
 Once it can find the node, it will create a PV for that node and also create a ZFSVolume custom resource for the volume with the NODE information. The watcher for this ZFSVolume CR will get all the information for this object and creates a ZFS dataset (zvol) with the given ZFS property on the mentioned node.
 
-The scheduling algorithm currently only accounts for either the number of ZFS volumes or total capacity occupied from a zpool and does not account for other factors like available cpu or memory while making scheduling decisions.
+The scheduling algorithms only account for the number of ZFS volumes or the used and free capacity of a zpool, and do not account for other factors like available cpu or memory while making scheduling decisions.
 
 So if you want to use node selector/affinity rules on the application pod, or have cpu/memory constraints, Kubernetes scheduler should be used. To make use of Kubernetes scheduler, you can set the `volumeBindingMode` as `WaitForFirstConsumer` in the storage class.
 
