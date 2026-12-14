@@ -163,10 +163,8 @@ Commands:
   help    Print this message or the help of the given subcommand(s)
 ```
 
-:::warning
-`kubectl openebs mayastor upgrade` also exists, but it is **not** the recommended way to upgrade a cluster installed with the OpenEBS Helm chart. It corresponds to the standalone `mayastor/mayastor` chart, which is upgraded with the `kubectl mayastor` plugin as described in [Replicated PV Mayastor Upgrades](./replicated-storage-user-guide/replicated-pv-mayastor/additional-information/upgrade-re.md). It therefore does not accept the `--release-name` of the OpenEBS chart and has no `status` subcommand. Use `kubectl openebs upgrade` instead.
-
-The two also differ in their short flags: `-r` is `--release-name` on `kubectl openebs upgrade` and `--rest` on `kubectl openebs mayastor upgrade`.
+:::note
+Use the plugin that matches how the storage was installed: `kubectl openebs` for the `openebs/openebs` chart, and `kubectl mayastor` for the standalone `mayastor/mayastor` chart.
 :::
 
 Refer to the [Upgrade](./upgrades.md) documentation before running it.
