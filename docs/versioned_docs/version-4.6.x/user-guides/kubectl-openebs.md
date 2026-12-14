@@ -150,7 +150,7 @@ Refer to the [Supportability](./supportability.md) documentation for the collect
 
 ### Upgrade
 
-`upgrade` drives an OpenEBS upgrade and reports its progress.
+`upgrade` drives an OpenEBS upgrade and reports its progress. For a cluster installed with the OpenEBS Helm chart this is the command to use: it upgrades all storages, and it is the one the [Upgrade](./upgrades.md) documentation uses throughout.
 
 **Sample Output**
 
@@ -162,6 +162,12 @@ Commands:
   delete  Delete upgrade resources
   help    Print this message or the help of the given subcommand(s)
 ```
+
+:::warning
+`kubectl openebs mayastor upgrade` also exists, but it is **not** the recommended way to upgrade a cluster installed with the OpenEBS Helm chart. It corresponds to the standalone `mayastor/mayastor` chart, which is upgraded with the `kubectl mayastor` plugin as described in [Replicated PV Mayastor Upgrades](./replicated-storage-user-guide/replicated-pv-mayastor/additional-information/upgrade-re.md). It therefore does not accept the `--release-name` of the OpenEBS chart and has no `status` subcommand. Use `kubectl openebs upgrade` instead.
+
+The two also differ in their short flags: `-r` is `--release-name` on `kubectl openebs upgrade` and `--rest` on `kubectl openebs mayastor upgrade`.
+:::
 
 Refer to the [Upgrade](./upgrades.md) documentation before running it.
 
