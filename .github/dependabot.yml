@@ -1,35 +1,43 @@
 version: 2
 
-multi-ecosystem-groups:
-  all-content:
-    schedule:
-      interval: weekly
-
+# One PR per directory for version updates and one for security updates.
+# Do not use multi-ecosystem-group here: entries in a multi-ecosystem group
+# ignore their own `groups`, so every security update becomes its own PR
+# which Dependabot can then never refresh or close.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    patterns:
-      - "*"
-    multi-ecosystem-group: all-content
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: /docs
     schedule:
       interval: weekly
-    patterns:
-      - "*"
     groups:
-      all:
+      docs:
+        applies-to: version-updates
         patterns:
           - "*"
-    multi-ecosystem-group: all-content
+      docs-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: /website
     schedule:
       interval: weekly
-    patterns:
-      - "*"
-    multi-ecosystem-group: all-content
+    groups:
+      website:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      website-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

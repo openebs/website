@@ -338,6 +338,12 @@ const sidebars: SidebarsConfig =
                     },
                     {
                       type: "doc",
+                      id: "user-guides/local-storage-user-guide/local-pv-lvm/advanced-operations/lvm-monitoring",
+                      label: "Monitoring",
+                      key: "lvm-monitoring",
+                    },
+                    {
+                      type: "doc",
                       id: "user-guides/local-storage-user-guide/local-pv-lvm/advanced-operations/lvm-raw-block-volume",
                       label: "Raw Block Volume",
                       key: "lvm-raw-block-volume",
@@ -664,6 +670,52 @@ const sidebars: SidebarsConfig =
                 {
                   collapsed: true,
                   type: "category",
+                  label: "Performance and Tuning",
+                  key: "ReplicatedStorage_Performance",
+                  customProps: {
+                    icon: "Gauge"
+                  },
+                  items: [
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/performance-tips",
+                      label: "CPU Isolation"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/cpu-manager",
+                      label: "CPU Manager and Core Pinning"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/network-isolation",
+                      label: "Network Isolation"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/numa-alignment",
+                      label: "NUMA Alignment"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/interrupt-mode",
+                      label: "Interrupt Mode"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/spdk-blobstore",
+                      label: "SPDK Blobstore Cluster Size"
+                    },
+                    {
+                      type: "doc",
+                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/io-path-description",
+                      label: "I/O Path Description"
+                    }
+                  ]
+                },
+                {
+                  collapsed: true,
+                  type: "category",
                   label: "Advanced Operations",
                   key: "ReplicatedStorage_AdvancedOperations",
                   customProps: {
@@ -791,26 +843,6 @@ const sidebars: SidebarsConfig =
                     },
                     {
                       type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips",
-                      label: "Performance Tips"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore",
-                      label: "SPDK Blobstore Cluster Size"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode",
-                      label: "Interrupt Mode"
-                    },
-                    {
-                      type: "doc",
-                      id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description",
-                      label: "I/O Path Description"
-                    },
-                    {
-                      type: "doc",
                       id: "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/ttps",
                       label: "Tested Third Party Software"
                     },
@@ -929,6 +961,11 @@ const sidebars: SidebarsConfig =
           type: "doc",
           id: "user-guides/observability",
           label: "Observability"
+        },
+        {
+          type: "doc",
+          id: "user-guides/sbom",
+          label: "Software Bill of Materials (SBOM)"
         },
         {
           type: "doc",

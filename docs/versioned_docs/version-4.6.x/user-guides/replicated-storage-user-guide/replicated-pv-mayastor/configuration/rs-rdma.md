@@ -79,6 +79,7 @@ The table below compares performance metrics for RDMA and TCP under specific wor
 
 ## See Also
 
+- [Network Isolation](../performance/network-isolation.md)
 - [Installation](../../../../quickstart-guide/installation.md)
 - [Create DiskPool(s)](../configuration/rs-create-diskpool.md)
 - [Create StorageClass(s)](../configuration/rs-create-storageclass.md)

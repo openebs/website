@@ -137,6 +137,49 @@ const config: Config = {
             from: '/user-guides/localpv-device',
             to: '/user-guides/local-storage-user-guide/local-pv-lvm/lvm-overview',
           },
+          // The Mayastor performance pages moved from additional-information/
+          // into performance/ when they were grouped under their own category.
+          // 'main' is served under /main; 4.6.x is lastVersion and serves at the root.
+          {
+            from: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips',
+            to: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/performance-tips',
+          },
+          {
+            from: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/cpu-manager',
+            to: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/cpu-manager',
+          },
+          {
+            from: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode',
+            to: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/interrupt-mode',
+          },
+          {
+            from: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore',
+            to: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/spdk-blobstore',
+          },
+          {
+            from: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description',
+            to: '/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/io-path-description',
+          },
+          {
+            from: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/performance-tips',
+            to: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/performance-tips',
+          },
+          {
+            from: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/cpu-manager',
+            to: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/cpu-manager',
+          },
+          {
+            from: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/interrupt-mode',
+            to: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/interrupt-mode',
+          },
+          {
+            from: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/spdk-blobstore',
+            to: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/spdk-blobstore',
+          },
+          {
+            from: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/additional-information/io-path-description',
+            to: '/main/user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/io-path-description',
+          },
         ],
       },
     ],

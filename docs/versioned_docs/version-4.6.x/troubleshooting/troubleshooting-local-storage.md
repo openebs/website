@@ -8,7 +8,7 @@ keywords:
 description: This page contains a list of OpenEBS related troubleshooting which contains information like troubleshooting installation, troubleshooting uninstallation, and troubleshooting local storage.
 ---
 
-<font size="7" color="orange">General Troubleshooting</font>
+## General Troubleshooting
 
 ### Persistent Volume Claim (PVC) in Pending state {#pvc-in-pending-state}
 
@@ -28,7 +28,7 @@ Instead, you can use node selector for kubernetes.io/hostname.
 Deploy an application that uses the PVC and the PV will be created and application will start using the PV.
 
 
-<font size="7" color="orange">Installation Related</font>
+## Installation Related
 
 ### Installation failed because of insufficient user rights {#install-failed-user-rights}
 
@@ -113,7 +113,7 @@ A multipath.conf file without either find_multipaths or a manual blacklist claim
 
 **Workaround**
 
-1. Add the find _multipaths line to_ \_/etc/multipath.conf\_ file similar to the following snippet.
+1. Add the `find_multipaths` line to `/etc/multipath.conf`, similar to the following snippet.
 
    ```
    defaults {
@@ -124,11 +124,11 @@ A multipath.conf file without either find_multipaths or a manual blacklist claim
 
 2. Run `multipath -w /dev/sdc` command (replace the devname with your persistent devname).
 
-### Set Cluster-admin User Context
+### Set Cluster-admin User Context {#set-cluster-admin-user-context}
 
-For installation of OpenEBS, cluster-admin user context is a must. OpenEBS installs service accounts and custom resource definitions that are only allowed for cluster administrators. 
+For installation of OpenEBS, cluster-admin user context is a must. OpenEBS installs service accounts and custom resource definitions that are only allowed for cluster administrators.
 
-Use the `kubectl auth can-i` commands to verify that you have the cluster-admin context. You can use the following commands to verify if you have access: 
+Use the `kubectl auth can-i` commands to verify that you have the cluster-admin context. You can use the following commands to verify if you have access:
 
 ```
 kubectl auth can-i 'create' 'namespace' -A
@@ -157,7 +157,7 @@ Example:
 kubectl config use-context admin-ctx
 ```
 
-<font size="7" color="orange">Kubernetes Related</font>
+## Kubernetes Related
 
 ### Application and OpenEBS pods terminate/restart under heavy I/O load {#Pods-restart-terminate-when-heavy-load}
 
@@ -171,7 +171,7 @@ The above cause can be confirmed from the `kubectl describe pod` which displays 
 
 You can resolve this issue by upgrading the Kubernetes cluster infrastructure resources (Memory, CPU).
 
-<font size="7" color="orange">Others</font>
+## Others
 
 ### Nodes in the cluster reboots frequently almost everyday in openSUSE CaaS {#reboot-cluster-nodes}
 
@@ -247,7 +247,7 @@ Approach2:
 
 Set the reboot timer schedule at different times i.e. staggered at various intervals of the day, so that only one node gets rebooted at a time.
 
-### How to fetch the OpenEBS Dynamic Local Provisioner logs?
+### How to fetch the OpenEBS Dynamic Local Provisioner logs? {#how-to-fetch-the-openebs-dynamic-local-provisioner-logs}
 
 **Workaround**
 
@@ -257,7 +257,7 @@ Review the logs of the OpenEBS Local PV provisioner. OpenEBS Dynamic Local Provi
 kubectl logs -n openebs -l openebs.io/component-name=openebs-localpv-provisioner
 ```
 
-### Unable to mount `xfs` File System
+### Unable to mount `xfs` File System {#unable-to-mount-xfs-file-system}
 
 The volume is created, but `xfs` fails to mount and the application pod stays in `ContainerCreating` with an event like this:
 
@@ -321,7 +321,7 @@ parameters:
 Format options are applied only while a volume is being formatted, which happens the first time it is mounted. A volume that has already been formatted with an unsupported feature cannot be mounted on that node and has to be recreated.
 :::
 
-**See** [Node-Level Default Format Options for Local PV LVM](../user-guides/local-storage-user-guide/local-pv-lvm/configuration/lvm-storageclass-parameters.md#node-level-default-format-options) and [Node-Level Default Format Options for Local PV ZFS](../user-guides/local-storage-user-guide/local-pv-zfs/configuration/zfs-storageclass-parameters.md#node-level-default-format-options).
+For more details, refer to the [Node-Level Default Format Options for Local PV LVM](../user-guides/local-storage-user-guide/local-pv-lvm/configuration/lvm-storageclass-parameters.md#node-level-default-format-options) and [Node-Level Default Format Options for Local PV ZFS](../user-guides/local-storage-user-guide/local-pv-zfs/configuration/zfs-storageclass-parameters.md#node-level-default-format-options).
 
 ## See Also
 

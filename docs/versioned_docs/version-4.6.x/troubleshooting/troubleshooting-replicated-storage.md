@@ -8,8 +8,6 @@ keywords:
 description: This page contains a list of OpenEBS related troubleshooting which contains information like troubleshooting installation, troubleshooting uninstallation, and troubleshooting replicated storage.
 ---
 
-<span id="top"></span>
-
 # Troubleshooting - Replicated Storage (a.k.a Replicated Engine or Mayastor)
 
 ## Logs
@@ -40,12 +38,11 @@ mayastor-xhmj5          1/1     Running   0          14m   10.0.84.131    worker
 ... etc (output truncated for brevity)
 ```
 
-
 ### Replicated Storage Pod Log File
 
 Replicated Storage containers form the data plane of a Replicated Storage deployment. A cluster should schedule as many Replicated Storage container instances as required storage nodes have been defined. This log file is most useful when troubleshooting I/O errors however, provisioning and management operations might also fail because of a problem on a storage node.
 
-**Example obtaining Replicated Storage\'s Log**
+**Example obtaining Replicated Storage's Log**
 
 ```
 kubectl -n openebs logs mayastor-qgpw6 mayastor
@@ -53,9 +50,9 @@ kubectl -n openebs logs mayastor-qgpw6 mayastor
 
 ### CSI Agent Pod Log File
 
-If experiencing problems with \(un\)mounting a volume on an application node, this log file can be useful. Generally all worker nodes in the cluster will be configured to schedule a Replicated Storage CSI agent pod, so it's good to know which specific node is experiencing the issue and inspect the log file only for that node.
+If experiencing problems with (un)mounting a volume on an application node, this log file can be useful. Generally all worker nodes in the cluster will be configured to schedule a Replicated Storage CSI agent pod, so it's good to know which specific node is experiencing the issue and inspect the log file only for that node.
 
-**Example obtaining Replicated Storage CSI driver\'s Log**
+**Example obtaining Replicated Storage CSI driver's Log**
 
 ```
 kubectl -n openebs logs mayastor-csi-7pg82 mayastor-csi
@@ -80,7 +77,7 @@ kubectl -n openebs logs mayastor-csi-7pg82 csi-driver-registrar
 
 ## Coredumps
 
-A coredump is a snapshot of process memory combined with auxiliary information \(PID, state of registers, etc.\) and saved to a file. It is used for post-mortem analysis and it is generated automatically by the operating system in case of a severe, unrecoverable error \(i.e. memory corruption\) causing the process to panic. Using a coredump for a problem analysis requires deep knowledge of program internals and is usually done only by developers. However, there is a very useful piece of information that users can retrieve from it and this information alone can often identify the root cause of the problem. That is the stack \(backtrace\) - a record of the last action that the program was performing at the time when it crashed. Here we describe how to get it. The steps as shown apply specifically to Ubuntu, other linux distros might employ variations.
+A coredump is a snapshot of process memory combined with auxiliary information (PID, state of registers, etc.) and saved to a file. It is used for post-mortem analysis and it is generated automatically by the operating system in case of a severe, unrecoverable error (i.e. memory corruption) causing the process to panic. Using a coredump for a problem analysis requires deep knowledge of program internals and is usually done only by developers. However, there is a very useful piece of information that users can retrieve from it and this information alone can often identify the root cause of the problem. That is the stack (backtrace) - a record of the last action that the program was performing at the time when it crashed. Here we describe how to get it. The steps as shown apply specifically to Ubuntu, other linux distros might employ variations.
 
 We rely on systemd-coredump that saves and manages coredumps on the system, `coredumpctl` utility that is part of the same package and finally the `gdb` debugger.
 
@@ -132,7 +129,7 @@ b3db4615d5e1        mayadata/mayastor                          "sleep 100000"   
 d72afea5bcc2        mayadata/mayastor-csi                      "/bin/mayastor-csi -…"   7 hours ago         Up 7 hours                              k8s_mayastor-csi_mayastor-csi-xrmxx_mayastor_d24017f2-5268-44a0-9fcd-84a593d7acb2_0
 ```
 
-**Copy Relevant Parts of the Container\'s fs**
+**Copy Relevant Parts of the Container's fs**
 ```bash
 mkdir -p /tmp/rootdir
 docker cp b3db4615d5e1:/bin /tmp/rootdir
@@ -217,7 +214,7 @@ Reading symbols from /tmp/rootdir/nix/store/a6rnjp15qgp8a699dlffqj94hzy1nldg-gli
 ...
 ```
 
-After that we can print backtrace\(s\).
+After that we can print backtrace(s).
 
 **Obtain Backtraces for all Threads in GDB**
 
@@ -276,14 +273,14 @@ Thread 1 (Thread 0x7f782559f040 (LWP 56)):
 #5  0x00005633ca2cad5f in main ()
 ```
 
-##  Diskpool Behaviour  
+## DiskPool Behaviour
 
-The below behaviour may be encountered while uprading from older releases to Replicated Storage 2.4 release and above.
+The below behaviour may be encountered while upgrading from older releases to Replicated Storage 2.4 release and above.
 
 ### Get Dsp
 
-Running `kubectl get dsp -n openebs` could result in the error due to the `v1alpha1` or `v1beta1` schema in the discovery cache. To resolve this, run the command `kubectl get diskpools.openebs.io -n openebs`. After this kubectl discovery cache will be updated with `v1beta2` object for dsp. 
- 
+Running `kubectl get dsp -n openebs` could result in the error due to the `v1alpha1` or `v1beta1` schema in the discovery cache. To resolve this, run the command `kubectl get diskpools.openebs.io -n openebs`. After this kubectl discovery cache will be updated with `v1beta2` object for dsp.
+
 ### Create API
 
 When creating a Disk Pool with `kubectl create -f dsp.yaml`, you might encounter an error related to `v1alpha1` or `v1beta1` CR definitions. To resolve this, ensure your CR definition is updated to `v1beta2` in the YAML file (for example, `apiVersion: openebs.io/v1beta2`).
@@ -292,26 +289,19 @@ When creating a Disk Pool with `kubectl create -f dsp.yaml`, you might encounter
 You can validate the schema changes by executing `kubectl get crd diskpools.openebs.io`.
 :::
 
+## Known Limitations
 
+### Volumes are "Highly Durable" but without multipathing are not "Highly Available"
 
+Replicated Storage Volumes can be configured (or subsequently re-configured) to be composed of 2 or more "children" or "replicas"; causing synchronously mirrored copies of the volume's data to be maintained on more than one worker node and Disk Pool. This contributes additional "durability" at the persistence layer, ensuring that viable copies of a volume's data remain even if a Disk Pool device is lost.
 
-# Known Limitations
-
-## Volumes are "Highly Durable" but without multipathing are not "Highly Available"
-
-Replicated Storage Volumes can be configured \(or subsequently re-configured\) to be composed of 2 or more "children" or "replicas"; causing synchronously mirrored copies of the volumes's data to be maintained on more than one worker node and Disk Pool. This contributes additional "durability" at the persistence layer, ensuring that viable copies of a volume's data remain even if a Disk Pool device is lost.
-
-A Replicated Storage volume is currently accessible to an application only via a single target instance \(NVMe-oF\) of a single Replicated Storage pod. However, if that Replicated Storage pod ceases to run \(through the loss of the worker node on which it's scheduled, execution failure, crashloopbackoff etc.\) the [HA switch-over module](../user-guides/replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/HA.md) detects the failure and moves the target to a healthy worker node to ensure I/O continuity.
-
-
-
-# Known Issues
+A Replicated Storage volume is currently accessible to an application only via a single target instance (NVMe-oF) of a single Replicated Storage pod. However, if that Replicated Storage pod ceases to run (through the loss of the worker node on which it's scheduled, execution failure, crashloopbackoff etc.) the [HA switch-over module](../user-guides/replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/HA.md) detects the failure and moves the target to a healthy worker node to ensure I/O continuity.
 
 ## Installation Issues
 
 ### An IO engine pod restarts unexpectedly with exit code 132 whilst mounting a PVC
 
-The Mayastor process has been sent the SIGILL signal as the result of attempting to execute an illegal instruction. This indicates that the host node's CPU does not satisfy the prerequisite instruction set level for Replicated Storage \(SSE4.2 on x86-64\).
+The Mayastor process has been sent the SIGILL signal as the result of attempting to execute an illegal instruction. This indicates that the host node's CPU does not satisfy the prerequisite instruction set level for Replicated Storage (SSE4.2 on x86-64).
 
 ### Deploying Replicated Storage on RKE and Fedora CoreOS
 
@@ -354,14 +344,14 @@ If the disk device used by a Replicated Storage pool becomes inaccessible or ent
 
 ### Lengthy worker node reboot times
 
-When rebooting a node that runs applications mounting Replicated Storage volumes, this can take tens of minutes. The reason is the long default NVMe controller timeout \(`ctrl_loss_tmo`\). The solution is to follow the best k8s practices and cordon the node ensuring there aren't any application pods running on it before the reboot. Setting `ioTimeout` storage class parameter can be used to fine-tune the timeout.
+When rebooting a node that runs applications mounting Replicated Storage volumes, this can take tens of minutes. The reason is the long default NVMe controller timeout (`ctrl_loss_tmo`). The solution is to follow the best k8s practices and cordon the node ensuring there aren't any application pods running on it before the reboot. Setting `ioTimeout` storage class parameter can be used to fine-tune the timeout.
 
-### Node restarts on scheduling an application 
+### Node restarts on scheduling an application
 
 Deploying an application pod on a worker node which hosts Replicated Storage and Prometheus exporter causes that node to restart.
 The issue originated because of a kernel bug. Once the nexus disconnects, the entries under `/host/sys/class/hwmon/` should get removed, which does not happen in this case(The issue was fixed via this [kernel patch](https://www.mail-archive.com/linux-kernel@vger.kernel.org/msg2413147.html)).
 
-**Workaround** 
+**Workaround**
 
 Use kernel version 5.13 or later if deploying Replicated Storage in conjunction with the Prometheus metrics exporter.
 
@@ -372,7 +362,6 @@ The volume is created, but `xfs` is failing to mount.
 **Workaround**
 
 If you are trying to use `xfs` volumes and the cluster node hosts are running a kernel version less than 5.10, you may encounter a mount failure of the filesystem. This is due to the incompatibility of newer `xfsprogs` options. In order to alleviate this issue, it is recommended to upgrade the host node kernel version to 5.10 or higher.
-
 
 ### io-engine Fails to Start Due to IOVA Allocation Error
 
