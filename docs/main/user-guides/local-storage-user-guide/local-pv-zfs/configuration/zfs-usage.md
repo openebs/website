@@ -99,9 +99,41 @@ provisioner: zfs.csi.openebs.io
 
 Here, we have to note that all the Pods using that volume will come to the same node as the data is available on that particular node only. Also, applications need to be aware that the volume is shared by multiple pods and should synchronize with the other Pods to access the data from the volume.
 
+## StorageClass Selecting Pools by Pattern
+
+A StorageClass normally names one pool with `poolname`, which means the pool has to be called the same thing on every node. Where that is not practical, for example nodes built at different times or a node with one pool per disk, `poolpattern` lets one StorageClass cover a family of pools:
+
+```yaml
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+ name: openebs-zfspv-pattern
+allowVolumeExpansion: true
+parameters:
+ fstype: "zfs"
+ poolpattern: "^zfspv-pool-.*"
+ scheduler: "SpaceWeighted"
+provisioner: zfs.csi.openebs.io
+volumeBindingMode: WaitForFirstConsumer
+```
+
+This StorageClass provisions into any pool whose name starts with `zfspv-pool-`, so a node with `zfspv-pool-a` and another with `zfspv-pool-b` are both usable, and a node carrying both is free to use either. Unlike `poolname`, a matching pool does not have to be present on every node; the driver places volumes only on the nodes that have one.
+
+The `scheduler` parameter decides which node is picked and, among that node's matching pools, which pool the volume goes into, here the one with the most free space.
+
+The pattern is unanchored unless you anchor it. `poolpattern: "pool"` would also match a pool called `system-pool`, so anchor with `^...$` when the set should be exact.
+
+The chosen pool is written to the PersistentVolume, so it is visible in `spec.csi.volumeAttributes` and never changes for the life of the volume:
+
+```
+kubectl get pv <PV_NAME> -o jsonpath='{.spec.csi.volumeAttributes.openebs\.io/poolname}'
+```
+
+Refer to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for the full parameter description.
+
 ## StorageClass with k8s Scheduler
 
-The ZFS-LocalPV Driver has two types of its own scheduling logic, VolumeWeighted and CapacityWeighted (Supported from zfs-driver: 1.3.0+). To choose any one of the scheduler add scheduler parameter in storage class and give its value accordingly.
+The ZFS-LocalPV Driver has its own scheduling logic. To choose one of the algorithms, add the `scheduler` parameter to the storage class and give its value accordingly.
 
 ```
 parameters:
@@ -110,7 +142,7 @@ parameters:
  poolname: "zfspv-pool"
 ```
 
-CapacityWeighted is the default scheduler in zfs-localpv driver, so even if we don't use scheduler parameter in storage-class, driver will pick the node where total provisioned volumes have occupied less capacity from the given pool. On the other hand for using VolumeWeighted scheduler, we have to specify it under scheduler parameter in storage-class. Then driver will pick the node to create volume where ZFS Pool is less loaded with the volumes. Here, it just checks the volume count and creates the volume where less volume is configured in a given ZFS Pool. It does not account for other factors like available CPU or memory while making scheduling decisions.
+The driver supports three algorithms, `CapacityWeighted` (the default), `VolumeWeighted` and `SpaceWeighted`. Refer to [Scheduler](./zfs-storageclass-parameters.md#scheduler) for what each one does, when to prefer it, and how it picks the pool within a node. None of them account for other factors like available CPU or memory while making scheduling decisions.
 
 In case where you want to use node selector/affinity rules on the application pod or have CPU/Memory constraints, the Kubernetes scheduler should be used. To make use of Kubernetes scheduler, we can set the volumeBindingMode as WaitForFirstConsumer in the storage class:
 
