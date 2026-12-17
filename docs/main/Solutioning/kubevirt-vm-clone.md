@@ -17,10 +17,11 @@ The KubeVirt Clone API (`VirtualMachineClone`) creates a new Virtual Machine (VM
 
 With Replicated PV Mayastor, each cloned disk is a thin clone of a Mayastor volume snapshot. A clone is created in seconds and only uses pool capacity for the blocks it changes.
 
-This document covers two workflows:
+This document covers three workflows:
 
 - **Clone a VM**: copy an existing VM, running or stopped, into a new VM.
-- **Golden image**: prepare a VM once, take a VM snapshot, and create any number of VMs from that snapshot.
+- **Golden image from a VM**: prepare a VM once, take a VM snapshot, and create any number of VMs from that snapshot.
+- **Golden image with CDI**: import an image on a schedule with a `DataImportCron`, store it as a snapshot, and create VM disks from it.
 
 Refer to the [KubeVirt Clone API documentation](https://kubevirt.io/user-guide/storage/clone_api/) for the complete API reference.
 
@@ -350,13 +351,86 @@ A golden image is a prepared VM captured in a `VirtualMachineSnapshot`. Each clo
 
 Repeat steps 4 and 5 with a new clone and target name for each additional VM.
 
+## Golden Images with CDI
+
+CDI can also keep a golden image up to date and create VM disks from it. A `DataImportCron` imports an image on a schedule and publishes the latest import through a `DataSource`. VMs reference the `DataSource` in `dataVolumeTemplates`.
+
+With Replicated PV Mayastor, store the golden image as a VolumeSnapshot. Each new VM disk is then a thin clone of that snapshot.
+
+1. Set the snapshot format on the StorageProfile of the StorageClass.
+
+   ```bash
+   kubectl patch storageprofile mayastor-vm --type=merge -p '{"spec":{"dataImportCronSourceFormat":"snapshot"}}'
+   ```
+
+2. Create a file named `dataimportcron.yaml`.
+
+   ```yaml
+   apiVersion: cdi.kubevirt.io/v1beta1
+   kind: DataImportCron
+   metadata:
+     name: fedora-image-cron
+   spec:
+     template:
+       spec:
+         source:
+           registry:
+             url: docker://quay.io/containerdisks/fedora:40
+         storage:
+           storageClassName: mayastor-vm
+           resources:
+             requests:
+               storage: 10Gi
+     schedule: "0 */12 * * *"
+     garbageCollect: Outdated
+     importsToKeep: 2
+     managedDataSource: fedora
+   ```
+
+3. Apply the configuration and wait for the first import. CDI imports the image, takes a snapshot, deletes the import PVC and points the `fedora` DataSource at the snapshot.
+
+   **Command**
+
+   ```bash
+   kubectl create -f dataimportcron.yaml
+   kubectl wait dataimportcron fedora-image-cron --for condition=UpToDate --timeout=600s
+   kubectl get datasource fedora -o jsonpath='{.spec.source}'
+   ```
+
+   **Sample Output**
+
+   ```text hideCopy=true
+   dataimportcron.cdi.kubevirt.io/fedora-image-cron created
+   dataimportcron.cdi.kubevirt.io/fedora-image-cron condition met
+   {"snapshot":{"name":"fedora-71e9c7133ef0","namespace":"default"}}
+   ```
+
+4. Reference the DataSource from a VM's `dataVolumeTemplates`.
+
+   ```yaml
+   dataVolumeTemplates:
+     - metadata:
+         name: vm-golden-1-disk
+       spec:
+         sourceRef:
+           kind: DataSource
+           name: fedora
+         storage:
+           storageClassName: mayastor-vm
+           resources:
+             requests:
+               storage: 10Gi
+   ```
+
+   The DataVolume is cloned from the snapshot (annotation `cdi.kubevirt.io/cloneType: snapshot`), and the volume shows `SOURCE` set to `Snapshot` in `kubectl openebs mayastor get volumes`. A larger size than the golden image can be requested: the clone is created at the snapshot size and then expanded, which requires `allowVolumeExpansion: true` on the StorageClass.
+
 ## Considerations
 
 - **Point in time**: a clone from a `VirtualMachineSnapshot` contains the data at the time of the snapshot, not the current state of the source VM.
 - **Deleting the golden snapshot**: deleting the `VirtualMachineSnapshot` does not affect VMs already cloned from it. Pool space used by the snapshot is released only after all clones that depend on it are deleted.
 - **Capacity**: clones are thin. Monitor pool usage and the thin-provisioning commitment limits. Refer to [Volume Snapshots](../user-guides/replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/snapshot.md).
 - **Replica count**: with the default `snapshotRestorePolicy: strict`, a clone cannot have more replicas than the source snapshot has healthy replica snapshots. With `bestEffort`, missing replicas are created by a full rebuild rather than as thin clones.
-- **DataVolume clones**: Replicated PV Mayastor creates new volumes only from snapshots, not directly from another volume. For a DataVolume with a `source.pvc`, CDI uses a snapshot clone when a VolumeSnapshotClass for `io.openebs.csi-mayastor` exists, and falls back to a slower host-assisted copy of the full volume when it does not.
+- **DataVolume clones**: Replicated PV Mayastor creates new volumes only from snapshots, not directly from another volume. CDI clones DataVolumes from snapshots only when a VolumeSnapshotClass for `io.openebs.csi-mayastor` exists and the `CSIDriver` object is present. Otherwise it falls back to a host-assisted copy, which is slower and allocates the full volume size.
 - **Namespace**: the source and target of a `VirtualMachineClone` must be in the same namespace.
 - **Networking**: some CNIs store network configuration in VM annotations. Use `spec.template.annotationFilters` so the clone does not reuse the source's network settings.
 
