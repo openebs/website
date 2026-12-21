@@ -172,7 +172,7 @@ For a `cosign` entry, `signer` is the certificate subject of the image or OCI ar
 | `attested, but not by an accepted identity` | An attestation was found, but it is signed by someone other than the expected identity. |
 | `not checked: registry or Rekor error` | The registry or the Rekor transparency log could not be reached. |
 
-All OpenEBS-built images are expected to have the `ok` result. Third-party images that do not publish signed SBOMs are reported as `unsigned` or `generated`.
+The Replicated PV Mayastor images are expected to have the `ok` result. The remaining OpenEBS images are currently reported as `unsigned`, where the build attaches an SBOM without signing it, or as `generated`, where the build attaches none and one is scanned during the release. Third-party images that do not publish signed SBOMs are reported the same way. A result other than `ok` does not by itself indicate a problem with the image; the `summary.json` of a given release is the authority on what was covered and how.
 
 To list the artifacts whose SBOM is not verified:
 
