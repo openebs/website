@@ -27,19 +27,16 @@ Deploy an application that uses the PVC and the PV will be created and applicati
 
 ## Installation fails with a Forbidden error {#install-failed-user-rights}
 
-Installation fails while creating the ClusterRole, with an error of this form:
+`helm install` fails on the first cluster-scoped resource, with an error similar to:
 
 ```shell hideCopy
-Error from server (Forbidden): error when creating "openebs-operator.yaml":
-clusterroles.rbac.authorization.k8s.io "openebs-maya-operator" is forbidden:
-attempt to grant extra privileges: [...] ruleResolutionErrors=[]
+Error: INSTALLATION FAILED: failed to install CRD crds/monitoring.grafana.com_podlogs.yaml: 1 error occurred:
+    * customresourcedefinitions.apiextensions.k8s.io is forbidden: User "jane@example.com" cannot create resource "customresourcedefinitions" in API group "apiextensions.k8s.io" at the cluster scope
 ```
 
 **Troubleshooting**
 
-OpenEBS installs ClusterRoles, ServiceAccounts, and CustomResourceDefinitions, so the account performing the installation needs cluster-admin rights. This error means RBAC is enabled on the cluster and the account does not hold them.
-
-It is most often seen on managed platforms, including AKS and GKE, where the account that created the cluster is not automatically bound to `cluster-admin`.
+OpenEBS installs ClusterRoles, ServiceAccounts, and CustomResourceDefinitions, so the account performing the installation needs cluster-admin rights. This error means the account does not hold them.
 
 **Resolution**
 
@@ -92,7 +89,7 @@ kubectl config set-context NAME [--cluster=cluster_nickname] [--user=user_nickna
 Example:
 
 ```
-kubectl config set-context admin-ctx --cluster=gke_strong-eon-153112_us-central1-a_rocket-test2 --user=cluster-admin
+kubectl config set-context admin-ctx --cluster=<CLUSTER_NAME> --user=<ADMIN_USER>
 ```
 
 Set the existing cluster-admin user context or the newly created context by using the following command.
