@@ -1107,11 +1107,6 @@ const sidebars: SidebarsConfig =
       items: [
         {
           type: "doc",
-          id: "troubleshooting/troubleshootinggeneral",
-          label: "Troubleshooting - General"
-        },
-        {
-          type: "doc",
           id: "troubleshooting/troubleshooting",
           label: "Troubleshooting - Local Storage"
         },

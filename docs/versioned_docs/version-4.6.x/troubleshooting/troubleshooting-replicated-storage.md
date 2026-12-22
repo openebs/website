@@ -10,6 +10,8 @@ description: This page contains a list of OpenEBS related troubleshooting which 
 
 # Troubleshooting - Replicated Storage (a.k.a Replicated Engine or Mayastor)
 
+Installation permission errors and node-level issues that apply to every engine are covered in [Troubleshooting - Local Storage](./troubleshooting-local-storage.md#install-failed-user-rights).
+
 ## Logs
 
 Before collecting anything by hand, run the supportability tool. It bundles the state and logs of every Replicated PV Mayastor component into a single archive, and it is what maintainers ask for when an issue is raised:
@@ -365,7 +367,6 @@ Adjust `retention_period` and the maximum query range in the Loki `limits_config
 
 ## See Also
 
-- [Troubleshooting - General](./troubleshooting-general.md)
 - [Troubleshooting - Local Storage](./troubleshooting-local-storage.md)
 - [FAQs](../faqs/faqs.md)
 - [Release Notes](../releases.md)
