@@ -32,7 +32,9 @@ These parameters are set under `parameters` in the StorageClass.
 
 | Parameter | Requirement | Allowed Values | Applies To |
 |-----------|-------------|----------------|------------|
-| `poolname` | Required | Existing ZFS pool or child dataset (for example, `zfspv-pool`, `zfspv-pool/child`) | Both |
+| `poolname` | Required, unless `poolpattern` is set | Existing ZFS pool or child dataset (for example, `zfspv-pool`, `zfspv-pool/child`) | Both |
+| `poolpattern` | Required, unless `poolname` is set | RE2 regular expression matched against pool names (for example, `zfspv-pool.*`, `^tank[0-9]+$`) | Both |
+| `scheduler` | Optional | `CapacityWeighted` (default), `VolumeWeighted`, `SpaceWeighted` | Both |
 | `fstype` | Optional | `zfs`, `ext2`, `ext3`, `ext4`, `xfs`, `btrfs` | Both |
 | `formatOptions` | Optional | Extra `mkfs` options as a space-separated string | ZVOL |
 | `recordsize` | Optional | Any power of 2 from 512 bytes to 128 KiB | Dataset |
@@ -55,7 +57,7 @@ A parameter that does not apply to the type of volume being created is ignored.
 
 ## Poolname (Must Parameter)
 
-Poolname specifies the name of the pool where the volume has been created. The *poolname* is the must argument. It should be noted that *poolname* can either be the root dataset or a child dataset e.g.
+Poolname specifies the name of the pool where the volume has been created. A StorageClass must set exactly one of *poolname* and *poolpattern*; one that sets both, or neither, is rejected when a volume is provisioned. It should be noted that *poolname* can either be the root dataset or a child dataset e.g.
 
 ```
 poolname: "zfspv-pool"
@@ -63,6 +65,49 @@ poolname: "zfspv-pool/child"
 ```
 
 Also, the dataset provided under `poolname` must exist on *all the nodes* with the name given in the storage class.
+
+## Poolpattern (Must Parameter, if Poolname is not Set) {#poolpattern}
+
+Poolpattern selects the pool by a regular expression instead of naming one exactly, so that a single StorageClass can serve nodes whose pools are named differently, or a node that has more than one pool. It is the ZFS counterpart of the *vgpattern* parameter in Local PV LVM, a ZFS pool being the analog of an LVM volume group.
+
+```
+poolpattern: "zfspv-pool.*"
+poolpattern: "^tank[0-9]+$"
+```
+
+The expression is [RE2](https://github.com/google/re2/wiki/Syntax) and is **unanchored**: `pool` matches `zfspv-pool` and `other-pool` alike. Anchor it with `^...$` when an exact set is wanted.
+
+It is matched against the **pool** name only, never a dataset path, since that is what each node reports. A StorageClass cannot use *poolpattern* to select a child dataset; use *poolname* for that.
+
+Unlike *poolname*, a matching pool does not have to exist on every node. The driver places volumes only on the nodes that have one, and reports a node's capacity from its matching pools. Which of several matching pools on a node is used depends on the [scheduler](#scheduler) parameter.
+
+The pool that is chosen is recorded on the PersistentVolume and never changes for the life of the volume:
+
+```
+kubectl get pv <PV_NAME> -o jsonpath='{.spec.csi.volumeAttributes.openebs\.io/poolname}'
+```
+
+A clone or a snapshot restore inherits its source's pool rather than resolving a new one, so it always stays where the source is, and is rejected when the pattern does not cover that pool.
+
+## Scheduler (Optional Parameter) {#scheduler}
+
+The driver has its own scheduler, which distributes volumes across the nodes so that one node is not loaded with all of them. Select the algorithm with the `scheduler` parameter:
+
+```
+scheduler: "SpaceWeighted"
+```
+
+The driver supports three algorithms:
+
+- **CapacityWeighted** (default): prefers the node whose matching pools have the least used capacity, taken from the pool itself rather than from the volumes this driver provisioned into it.
+- **VolumeWeighted**: prefers the node with the fewest volumes provisioned in its matching pools.
+- **SpaceWeighted**: prefers the node whose roomiest matching pool has the most free space left.
+
+`CapacityWeighted` and `VolumeWeighted` both order nodes by what has already been put *into* a pool, and neither says anything about what is left in it, so a node with a small and barely used pool outranks a node with a large, moderately used one even though the second has far more room for the volume. `SpaceWeighted` orders by the room left instead. Prefer it when the pools differ widely in size, and keep the default when they are uniform.
+
+The algorithm chooses the pool as well as the node. When the StorageClass names one pool with *poolname*, that is the pool the volume goes into. When it selects a family of pools with [poolpattern](#poolpattern), a node may have several matching pools, and the same algorithm picks between them: the least used pool under `CapacityWeighted`, the pool holding the fewest volumes under `VolumeWeighted`, and the pool with the most free space under `SpaceWeighted`.
+
+None of the algorithms account for other factors such as available CPU or memory. To place volumes by pod scheduling instead, refer to [StorageClass with k8s Scheduler](./zfs-usage.md#storageclass-with-k8s-scheduler).
 
 ## FSType (Optional Parameter)
 
