@@ -706,6 +706,11 @@
                     },
                     {
                       "type": "doc",
+                      "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/diskpool-backend-selection",
+                      "label": "DiskPool Backend Selection"
+                    },
+                    {
+                      "type": "doc",
                       "id": "user-guides/replicated-storage-user-guide/replicated-pv-mayastor/performance/io-path-description",
                       "label": "I/O Path Description"
                     }
