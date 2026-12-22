@@ -152,6 +152,12 @@ Refer to the [Supportability](./supportability.md) documentation for the collect
 
 `upgrade` drives an OpenEBS upgrade and reports its progress. For a cluster installed with the OpenEBS Helm chart this is the command to use: it upgrades all storages, and it is the one the [Upgrade](./upgrades.md) documentation uses throughout.
 
+**Command**
+
+```
+kubectl openebs upgrade --help
+```
+
 **Sample Output**
 
 ```
