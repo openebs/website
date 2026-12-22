@@ -34,9 +34,9 @@ The procedures in this document were validated using the following software vers
 | KubeVirt | v1.10.0 |
 | Containerized Data Importer (CDI) | v1.67.0 |
 | Kubernetes | v1.35 |
-| OpenEBS | 4.7 (development build) |
+| OpenEBS | 4.7 or later |
 
-## Prerequisites
+## Requirements
 
 - OpenEBS 4.7 or later. From 4.7 the chart deploys the `CSIDriver` object for `io.openebs.csi-mayastor`. CDI looks for a `CSIDriver` named after the StorageClass provisioner; without one it disables volume populators and smart cloning for Replicated PV Mayastor.
 - CDI v1.67.0 or later. From v1.67.0 CDI has built-in StorageProfile defaults for `io.openebs.csi-mayastor`, so access mode and volume mode can be left out of DataVolumes.
@@ -441,3 +441,10 @@ kubectl delete vm vm-clone-1 vm-clone-2
 kubectl delete vmclone clone-from-vm clone-from-snapshot
 kubectl delete vmsnapshot vm-source-golden
 ```
+
+## See Also
+
+- [KubeVirt VM Live Migration (Block)](kubevirt.md)
+- [Volume Snapshots](../user-guides/replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/snapshot.md)
+- [Volume Restore from Snapshot](../user-guides/replicated-storage-user-guide/replicated-pv-mayastor/advanced-operations/snapshot-restore.md)
+- [OpenEBS Installation](../quickstart-guide/installation.md)
