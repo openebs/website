@@ -32,9 +32,7 @@ name such as `/dev/nvme0n1` can change across reboots, and pool creation rejects
 SvcError :: InvalidDevlink: Invalid devlink, use a persistent devlink for pool creation
 ```
 
-The check is a literal match, so a stray slash fails it too: `aio:///dev//disk/by-id/<id>` is
-rejected even though the kernel resolves it. `pcie://` addresses are not checked, as they are not
-device paths.
+`pcie://` addresses are not checked, as they are not device paths.
 
 To find the links for a node's disks:
 
@@ -69,7 +67,7 @@ kubectl logs -n openebs <io-engine-pod> -c io-engine | grep io_uring
 **Example Output**
 
 ```
-INFO io_engine:io-engine.rs:371] kernel io_uring support: yes
+kernel io_uring support: yes
 ```
 
 ## pcie
@@ -136,14 +134,11 @@ Compare backends on your own hardware before choosing one:
 
 1. Use the same disk for each backend. Create the pool, then a single-replica volume in block mode
    on the same node, and run the test from a pod on that node.
-2. Change one thing at a time (backend, IO engine cores, queue depth), and repeat each test at
-   least three times. Treat differences smaller than the variation between runs as noise.
-3. Test at the queue depths your application uses, at least:
+2. Test at the queue depths your application uses, at least:
    - one outstanding I/O, for latency;
    - many outstanding I/Os across several jobs, for throughput.
-4. Watch for IOPS that stop rising below the disk's own limit. That usually means the IO engine's
+3. Watch for IOPS that stop rising below the disk's own limit. That usually means the IO engine's
    cores are the limit: add cores or choose a backend with lower CPU cost per I/O.
-5. Look at tail latency (p99.9) as well as the average.
 
 **Example: latency at one outstanding I/O**
 
