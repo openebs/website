@@ -148,7 +148,7 @@ kubectl openebs dump system -n <OPENEBS_NAMESPACE> -d <OUTPUT_DIRECTORY>
 
 Refer to the [Supportability](./supportability.md) documentation for the collected contents and the available options.
 
-### Upgrade
+### Upgrade OpenEBS
 
 `upgrade` drives an OpenEBS upgrade and reports its progress. For a cluster installed with the OpenEBS Helm chart this is the command to use: it upgrades all storages, and it is the one the [Upgrade](./upgrades.md) documentation uses throughout.
 
@@ -171,9 +171,9 @@ Refer to the [Upgrade](./upgrades.md) documentation before running it.
 
 ## Storage-Specific Commands
 
-### Local PV HostPath, Local PV LVM and Local PV ZFS
+### Local PV Commands
 
-The three Local PV commands are read-only and share the same shape, differing only in the resources they return. `get` is the only command each supports.
+The `localpv-hostpath`, `localpv-lvm` and `localpv-zfs` commands are read-only and share the same shape, differing only in the resources they return. `get` is the only command each supports.
 
 **Command**
 
@@ -271,9 +271,17 @@ Refer to the [Kubectl Plugin](./replicated-storage-user-guide/replicated-pv-maya
 
 `delete` covers more than upgrade housekeeping. Several of its subcommands destroy data.
 
+**Command**
+
+```
+kubectl openebs mayastor delete --help
+```
+
 **Sample Output**
 
 ```
+Usage: kubectl-openebs mayastor delete [OPTIONS] <COMMAND>
+
 Commands:
   upgrade          Delete upgrade resources
   pool             Deletes the specified pool resource
