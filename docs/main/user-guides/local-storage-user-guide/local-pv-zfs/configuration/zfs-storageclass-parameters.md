@@ -66,7 +66,7 @@ poolname: "zfspv-pool/child"
 
 Also, the dataset provided under `poolname` must exist on *all the nodes* with the name given in the storage class.
 
-## Poolpattern (Must Parameter, if Poolname is not Set) {#poolpattern}
+## Poolpattern (Must Parameter) {#poolpattern}
 
 Poolpattern selects the pool by a regular expression instead of naming one exactly, so that a single StorageClass can serve nodes whose pools are named differently, or a node that has more than one pool. It is the ZFS counterpart of the *vgpattern* parameter in Local PV LVM, a ZFS pool being the analog of an LVM volume group.
 

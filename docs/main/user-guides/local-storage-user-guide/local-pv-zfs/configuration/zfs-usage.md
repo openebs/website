@@ -99,7 +99,7 @@ provisioner: zfs.csi.openebs.io
 
 Here, we have to note that all the Pods using that volume will come to the same node as the data is available on that particular node only. Also, applications need to be aware that the volume is shared by multiple pods and should synchronize with the other Pods to access the data from the volume.
 
-## StorageClass Selecting Pools by Pattern
+## StorageClass with a Pool Pattern
 
 A StorageClass normally names one pool with `poolname`, which means the pool has to be called the same thing on every node. Where that is not practical, for example nodes built at different times or a node with one pool per disk, `poolpattern` lets one StorageClass cover a family of pools:
 
@@ -121,15 +121,7 @@ This StorageClass provisions into any pool whose name starts with `zfspv-pool-`,
 
 The `scheduler` parameter decides which node is picked and, among that node's matching pools, which pool the volume goes into, here the one with the most free space.
 
-The pattern is unanchored unless you anchor it. `poolpattern: "pool"` would also match a pool called `system-pool`, so anchor with `^...$` when the set should be exact.
-
-The chosen pool is written to the PersistentVolume, so it is visible in `spec.csi.volumeAttributes` and never changes for the life of the volume:
-
-```
-kubectl get pv <PV_NAME> -o jsonpath='{.spec.csi.volumeAttributes.openebs\.io/poolname}'
-```
-
-Refer to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for the full parameter description.
+Refer to [Poolpattern](./zfs-storageclass-parameters.md#poolpattern) for how the pattern is matched and how to find the pool a volume was placed in.
 
 ## StorageClass with k8s Scheduler
 
