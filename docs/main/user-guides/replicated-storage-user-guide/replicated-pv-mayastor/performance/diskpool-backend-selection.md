@@ -124,9 +124,10 @@ starting point and [benchmark in your environment](#benchmark-in-your-environmen
   and uses the least IO engine CPU per I/O.
 - **`aio://` or `uring://`:** both use the kernel path. `aio://` has slightly lower latency at low
   queue depth; `uring://` uses less IO engine CPU per I/O.
-- **Throughput at high queue depth:** all three backends can reach the drive's own limit, provided
-  the IO engine has enough cores. CPU cost per I/O is highest for `aio://`, then `uring://`, then
-  `pcie://`, so a busy drive on `aio://` may need more IO engine cores.
+- **Throughput at high queue depth:** in our testing, all three backends reached the drive's limit
+  with four IO engine cores. A faster drive may not get there, especially on `aio://` and `uring://`.
+  CPU cost per I/O is highest for `aio://`, then `uring://`, then `pcie://`, so a busy drive on
+  `aio://` may need more IO engine cores.
 
 ### Benchmark in Your Environment
 
@@ -135,8 +136,9 @@ Compare backends on your own hardware before choosing one:
 1. Use the same disk for each backend. Create the pool, then a single-replica volume in block mode
    on the same node, and run the test from a pod on that node.
 2. Test at the queue depths your application uses, at least:
-   - one outstanding I/O, for latency;
-   - many outstanding I/Os across several jobs, for throughput.
+   - one outstanding I/O, for the best-case latency;
+   - many outstanding I/Os across several jobs, for throughput. Latency rises as more I/Os are
+     outstanding, so check it here too.
 3. Watch for IOPS that stop rising below the disk's own limit. That usually means the IO engine's
    cores are the limit: add cores or choose a backend with lower CPU cost per I/O.
 
