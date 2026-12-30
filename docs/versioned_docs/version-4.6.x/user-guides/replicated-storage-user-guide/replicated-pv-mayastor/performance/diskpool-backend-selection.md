@@ -116,18 +116,11 @@ basename "$(readlink -f /sys/block/<nvme-device>/device/device)"
 
 ## Choosing a Backend
 
-These are general recommendations from testing on a fast NVMe drive over NVMe-oF with RDMA.
-Your results depend on your drives, CPUs, network and IO engine configuration, so treat them as a
-starting point and [benchmark in your environment](#benchmark-in-your-environment) before you decide.
-
-- **Latency-sensitive workloads with few outstanding I/Os:** `pcie://` gives the lowest latency
-  and uses the least IO engine CPU per I/O.
-- **`aio://` or `uring://`:** both use the kernel path. `aio://` has slightly lower latency at low
-  queue depth; `uring://` uses less IO engine CPU per I/O.
-- **Throughput at high queue depth:** in our testing, all three backends reached the drive's limit
-  with four IO engine cores. A faster drive may not get there, especially on `aio://` and `uring://`.
-  CPU cost per I/O is highest for `aio://`, then `uring://`, then `pcie://`, so a busy drive on
-  `aio://` may need more IO engine cores.
+Start with `aio://`: it works on any kernel and block device, and the disk stays usable by the
+host. `uring://` uses io\_uring for fewer system calls, if the kernel allows it. `pcie://` bypasses
+the kernel, at the cost of handing the whole NVMe controller to the IO engine. Whether either
+matters depends on your drives, CPUs, network and IO engine configuration, so
+[benchmark in your environment](#benchmark-in-your-environment) before you switch.
 
 ### Benchmark in Your Environment
 
