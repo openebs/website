@@ -1092,6 +1092,11 @@ const sidebars: SidebarsConfig =
         },
         {
           type: "doc",
+          id: "Solutioning/kubevirt-vm-clone",
+          label: "KubeVirt VM Cloning"
+        },
+        {
+          type: "doc",
           id: "Solutioning/airgapped-installation",
           label: "Air-Gapped Installation"
         },
