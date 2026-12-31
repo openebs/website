@@ -364,6 +364,46 @@ Configure the io-engine to use physical address (PA) mode for DMA by setting the
 ```
 
 
+### api-rest pod restarts with `OOMKilled`
+
+The `api-rest` pod restarts repeatedly and its last state shows `Reason: OOMKilled`. While it restarts, `kubectl openebs mayastor` commands can fail with HTTP 503 errors, and volume operations such as attach can fail.
+
+api-rest starts one worker thread per physical CPU core of the node it runs on, up to 8. It counts the node's cores, not its CPU limit, so on a node with 8 or more physical cores it starts 8 workers. Each worker uses about 7 MiB, so the pod uses about 57 MiB when idle, close to its default memory limit of 64Mi, and a burst of requests takes it over the limit.
+
+**Check the Restart Reason**
+
+```
+kubectl -n openebs get pods -l app=api-rest
+kubectl -n openebs describe pods -l app=api-rest | grep -A3 "Last State"
+```
+
+**Workaround**
+
+Raise the api-rest memory limit to 128Mi. Find the chart version your release is on:
+
+```
+helm list -n openebs
+```
+
+Then pass that version to `helm upgrade`, so that only the memory limit changes:
+
+```
+helm upgrade openebs openebs/openebs --namespace openebs --reuse-values \
+  --version <your-current-release-version> \
+  --set mayastor.apis.rest.resources.limits.memory=128Mi
+```
+
+Alternatively, run api-rest with a single worker, which uses about 10 MiB when idle. At the default CPU limit of 100m, one worker serves requests as fast as eight. The chart has no value for it, so patch the Deployment:
+
+```
+kubectl -n openebs patch deployment openebs-api-rest --type json \
+  -p '[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--workers=1"}]'
+```
+
+:::note
+`helm upgrade` removes the `--workers=1` argument again. To keep the fix across upgrades, raise the memory limit with Helm instead.
+:::
+
 ## See Also
 
 - [FAQs](../faqs/faqs.md)
